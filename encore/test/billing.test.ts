@@ -385,6 +385,7 @@ describe('the Stripe calls', () => {
       'line_items[0][quantity]': '1',
       'payment_method_types[0]': 'card',
       'wallet_options[link][display]': 'never',
+      allow_promotion_codes: 'true',
       client_reference_id: who.userId,
       'metadata[user_id]': who.userId,
       'metadata[kind]': 'app',
@@ -407,6 +408,7 @@ describe('the Stripe calls', () => {
       'line_items[0][quantity]': '1',
       'payment_method_types[0]': 'card',
       'wallet_options[link][display]': 'never',
+      allow_promotion_codes: 'true',
       client_reference_id: who.userId,
       'metadata[user_id]': who.userId,
       'metadata[kind]': 'cloud',
@@ -427,6 +429,7 @@ describe('the Stripe calls', () => {
       'line_items[0][quantity]': '1',
       'payment_method_types[0]': 'card',
       'wallet_options[link][display]': 'never',
+      allow_promotion_codes: 'true',
       client_reference_id: who.userId,
       'metadata[user_id]': who.userId,
       'metadata[kind]': 'monthly',
@@ -436,6 +439,16 @@ describe('the Stripe calls', () => {
       success_url: 'https://sing.example/thanks',
       cancel_url: 'https://sing.example/encore',
     });
+  });
+
+  it('shows a promotion code box on every checkout, so a founding-KJ code can be used', async () => {
+    for (const kind of ['app', 'cloud', 'monthly'] as const) {
+      for (const customer of [null, 'cus_known']) {
+        const s = stripe();
+        await stripePayments(cfg, s.fetchImpl).checkout({ kind, ...who, customer });
+        expect(Object.fromEntries(s.calls[0]!.body).allow_promotion_codes, `${kind} ${customer}`).toBe('true');
+      }
+    }
   });
 
   it('offers cards and nothing else, whatever is bought and whoever is buying, so the account’s other payment methods are not shown for Encore', async () => {

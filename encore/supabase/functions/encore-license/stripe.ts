@@ -97,6 +97,9 @@ export function stripePayments(cfg: StripeConfig, fetchImpl: typeof fetch = fetc
         // Link is Stripe's own wallet, and it brings bank accounts, Klarna and crypto with it ("Powered by Link"); asking for
         // cards doesn't stop that (seen on a sandbox page on 2026-10-17), so it is switched off for this page too.
         wallet_options: { link: { display: 'never' } },
+        // A box for a promotion code (the founding-KJ discount and the like). Codes are made in Stripe's dashboard and can be
+        // limited to one product, so a code for Encore can't discount Cloud. Stripe checks the code; nothing here trusts it.
+        allow_promotion_codes: true,
         client_reference_id: userId,
         metadata: who,
         // The one-time payment's statement reads "SCRIBLIO.CO* ENCORE": the account's name with this on the end. A
