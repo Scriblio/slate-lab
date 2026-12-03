@@ -87,6 +87,8 @@ li { margin: 6px 0; }
 li > p { margin: 6px 0; }
 .lede { font-size: 20px; color: var(--muted); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
+.button { display: inline-block; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 10px; margin: 8px 0; }
+.plans { padding-left: 20px; }
 .shot { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin: 16px 0; }
 footer { border-top: 1px solid var(--line); padding-top: 16px; padding-bottom: 40px; color: var(--muted); font-size: 15px; }
 footer a { color: var(--muted); }
@@ -139,6 +141,9 @@ export function thanksPage() {
   });
 }
 
+/** Encore's Microsoft Store listing (Store ID 9N6MQFM19C44). */
+export const STORE_URL = 'https://apps.microsoft.com/detail/9n6mqfm19c44';
+
 /** Encore's own page: what it is, how it uses YouTube, and where the policies are. */
 export function encorePage() {
   return page({
@@ -168,7 +173,17 @@ export function encorePage() {
 <p>By using Encore's YouTube features you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and Encore's <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Use</a>.</p>
 </div>
 <h2>Get Encore</h2>
-<p>Encore is coming to the Microsoft Store for Windows 10 and 11. Until then, a beta is available: <a href="https://github.com/Scriblio/slate-lab/releases/download/encore-v0.2.1-beta/Encore-Karaoke-Setup-0.2.1.exe">download the Windows installer</a> (<a href="https://github.com/Scriblio/slate-lab/releases/tag/encore-v0.2.1-beta">release notes</a>). It isn't code-signed yet, so Windows may show a SmartScreen warning: choose <strong>More info → Run anyway</strong>. The first time you open Encore it asks for your email address and emails you a 6-digit code, which starts a free 14-day trial. Demo songs are included.</p>
+<p><a class="button" href="${STORE_URL}">Get it from the Microsoft Store</a></p>
+<p>For Windows 10 and 11. <strong>Free for 14 days, no card needed.</strong> The first time you open Encore it asks for your email address and emails you a 6-digit code, which starts your trial. Demo songs are included.</p>
+<h2>Pricing</h2>
+<div class="card">
+<ul class="plans">
+<li><strong>$149 once.</strong> Encore is yours to keep, with a year of Encore Cloud included.</li>
+<li><strong>Or $29 a month</strong>, with Cloud included. Cancel any time.</li>
+<li><strong>Encore Cloud is $49 a year</strong> after the included year, and optional. Cloud lets singers join from any network with a QR code that never changes, and sends them lock-screen alerts.</li>
+</ul>
+<p>You buy inside Encore, from <strong>Settings</strong>, by card through Stripe. YouTube search and playback are part of every plan and are never sold on their own.</p>
+</div>
 <p>Questions: <a href="mailto:encore-support@scriblio.co">encore-support@scriblio.co</a>.</p>
 `,
   });

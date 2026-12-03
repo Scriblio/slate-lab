@@ -40,6 +40,14 @@ describe('the public pages', () => {
     }
   });
 
+  it('sends KJs to the Microsoft Store and says what Encore costs, not to an old beta installer', () => {
+    const html = encorePage();
+    expect(html).toContain('href="https://apps.microsoft.com/detail/9n6mqfm19c44"');
+    expect(html).toMatch(/Free for 14 days/);
+    for (const price of ['$149', '$29', '$49']) expect(html).toContain(price);
+    expect(html).not.toMatch(/coming to the Microsoft Store|Setup-0\.2\.1\.exe|Run anyway/);
+  });
+
   describe('the page Stripe sends a KJ to after paying', () => {
     const html = thanksPage();
 
