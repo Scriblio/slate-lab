@@ -48,6 +48,16 @@ describe('the public pages', () => {
     expect(html).not.toMatch(/coming to the Microsoft Store|Setup-0\.2\.1\.exe|Run anyway/);
   });
 
+  it('answers hosts\' questions the same way the Terms do', () => {
+    const html = encorePage();
+    expect(html).toMatch(/within 30 days of buying/);
+    expect(read('TERMS.md')).toMatch(/\$149\): email us within 30 days of buying/);
+    expect(html).toMatch(/offline for up to 14 days/);
+    expect(html).toMatch(/personal, non-commercial use/);
+    expect(html).toContain('src="/encore-venue.png"');
+    expect(read('scripts/build-sing.mjs')).toContain("join(out, 'encore-venue.png')");
+  });
+
   describe('the page Stripe sends a KJ to after paying', () => {
     const html = thanksPage();
 
