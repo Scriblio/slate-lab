@@ -81,6 +81,8 @@ header a { color: var(--fg); text-decoration: none; font-weight: 700; font-size:
 main { padding-bottom: 32px; }
 h1 { font-size: 34px; line-height: 1.2; margin: 28px 0 8px; }
 h2 { font-size: 22px; margin: 32px 0 8px; }
+h3 { font-size: 18px; margin: 22px 0 4px; }
+h3 + p { margin-top: 0; }
 a { color: var(--accent); }
 ul { padding-left: 22px; }
 li { margin: 6px 0; }
@@ -160,6 +162,8 @@ export function encorePage() {
 <li><strong>Your library.</strong> MP3+G (CD+G) and video karaoke files from your own folders, with key change.</li>
 <li><strong>YouTube karaoke videos</strong>, searched right from Encore and played on the venue screen.</li>
 </ul>
+<img class="shot" src="/encore-venue.png" alt="The venue screen between singers: a QR code to join, and the next three singers with their songs." width="1920" height="1080">
+<p>The venue screen between singers. Put it on a TV or a second monitor.</p>
 <h2>How Encore uses YouTube</h2>
 <div class="card">
 <p>Encore uses <strong>YouTube API Services</strong> to search YouTube for karaoke videos, and plays them in <strong>YouTube's own embedded player</strong>:</p>
@@ -183,7 +187,19 @@ export function encorePage() {
 <li><strong>Encore Cloud is $49 a year</strong> after the included year, and optional. Cloud lets singers join from any network with a QR code that never changes, and sends them lock-screen alerts.</li>
 </ul>
 <p>You buy inside Encore, from <strong>Settings</strong>, by card through Stripe. YouTube search and playback are part of every plan and are never sold on their own.</p>
+<p><strong>30 days to change your mind.</strong> If the $149 isn't right for you, email us within 30 days of buying and we'll refund it in full.</p>
 </div>
+<h2>Questions hosts ask</h2>
+<h3>What if the venue's internet drops?</h3>
+<p>Phones can join over the venue's Wi-Fi, and a show from your own library carries on without the internet. YouTube songs need it. Encore checks your license online now and then, and keeps working offline for up to 14 days.</p>
+<h3>Do singers have to install anything?</h3>
+<p>No. They scan the code, type a name and pick a song in their phone's browser. You can add walk-up singers yourself, so nobody needs a phone to sing.</p>
+<h3>What happens when the trial ends?</h3>
+<p>You can still open Encore and use your library, settings and printing, but you can't start a new show until you buy it. You're never charged unless you choose to buy, and a show that is already running is never cut off.</p>
+<h3>Does Encore come with songs?</h3>
+<p>Only a few demo songs. You bring your own legally obtained karaoke tracks, and your venue may need a public-performance license.</p>
+<h3>Can I play YouTube videos at a paid gig?</h3>
+<p>Encore can play them, but it can't give you permission to. YouTube's own terms limit viewing to personal, non-commercial use and give screening videos publicly as an example of what isn't allowed. For work in a venue, we suggest running from your own library.</p>
 <p>Questions: <a href="mailto:encore-support@scriblio.co">encore-support@scriblio.co</a>.</p>
 `,
   });

@@ -53,6 +53,7 @@ await copyFile(join(root, 'src/ytframe/yt-frame.js'), join(out, 'yt-frame.js'));
 await writeFile(join(out, 'encore.html'), encorePage());
 await writeFile(join(out, 'thanks.html'), thanksPage()); // where Stripe sends a KJ after paying
 await copyFile(join(root, 'src/site/encore-console.png'), join(out, 'encore-console.png'));
+await copyFile(join(root, 'docs/store-screenshots/03-venue-screen.png'), join(out, 'encore-venue.png'));
 for (const [file, name, title] of [
   ['PRIVACY.md', 'privacy', 'Privacy Policy'],
   ['TERMS.md', 'terms', 'Terms of Use'],
